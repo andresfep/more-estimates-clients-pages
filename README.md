@@ -5,6 +5,7 @@ Static, self-contained lead-gen landing pages, one folder per client and service
 | Client | Service | Path |
 |---|---|---|
 | Hampton Design | Custom closets (50% off installation + free design consult) | `hampton-design/closets/index.html` |
+| Sterling Closet Co | Custom closets (up to 50% off installation + free design consult), DFW Area | `sterling-closets/closets/index.html` |
 
 ## Deploying to Cloudflare Pages
 
@@ -22,6 +23,11 @@ Static, self-contained lead-gen landing pages, one folder per client and service
    `https://hamptondesign.moreestimatesco.site/closets?location=Houston&utm_source=fb`.
 
 CLI alternative: `npx wrangler pages deploy` from the repo root.
+
+**Sterling Closet Co** has no Git connection: its Pages project `sterling-closets` takes direct uploads. Deploy from the repo root with
+`npx wrangler pages deploy sterling-closets --project-name sterling-closets --branch main`; another `--branch` gives a preview at
+`<branch>.sterling-closets.pages.dev`. Its domain is `sterlingclosets.moreestimatesco.site`. Its quiz adds a budget step (3 of 6)
+and checks Dallas and Fort Worth ZIP codes.
 
 ### What is where
 
