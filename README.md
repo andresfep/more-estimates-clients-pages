@@ -43,6 +43,10 @@ and checks Dallas and Fort Worth ZIP codes.
 - `hampton-design/closets/assets/` — drop `logo.png` and `closet.jpg` here (see its README).
 - `functions/api/lead.js` — Pages Function at `/api/lead`; receives the quiz payload, adds IP/geo
   metadata, forwards to `LEAD_WEBHOOK_URL`.
+- `functions/api/meta-lead.js` — Pages Function at `/api/meta-lead`; the server copy of the page's Meta Lead. The page
+  sends it the pixel Lead's event id and the lead's details; it hashes them and sends the Lead through Meta's Conversions
+  API under the same id, so Meta deduplicates the two. It sends only on a project that holds the secrets `META_PIXEL_ID`
+  and `META_CAPI_TOKEN` (Sterling's since 2026-12-01), and only for a request from the page's own host.
 
 ### Before launch
 
