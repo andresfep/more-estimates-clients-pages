@@ -6,7 +6,7 @@
 <title>Sterling Closet Co | Save Hundreds On Your Dream Custom Closet</title>
 <meta name="description" content="Limited-time closet event from Sterling Closet Co: up to 50% off installation plus a complimentary in-home design consultation. Answer 5 quick questions and book your free in-home estimate.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="page-version" content="2026-11-24.1">
+<meta name="page-version" content="2026-12-01.1">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -841,17 +841,22 @@ idle(() => {
   new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.bottom < 0), {threshold: 0}).observe(hero);
 })();
 
-/* ---- Meta Pixel: Lead fires once, only after all 5 steps are complete ---- */
+/* ---- Meta Lead: fires once, only after all steps are complete ----
+   One event id goes to the pixel and to /api/meta-lead (functions/api/meta-lead.js), which sends the same Lead from
+   the server through the Conversions API. Meta keeps one of the two, and a browser that blocks the pixel still counts. */
 let metaLeadSent = false;
 function fireMetaLead(d){
-  if (metaLeadSent || !window.fbq) return; metaLeadSent = true;
+  if (metaLeadSent) return; metaLeadSent = true;
+  const eventID = 'lead.' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
+  d.meta_event_id = eventID;
   try{
     // Advanced matching: re-init with the visitor's details (the pixel hashes them client-side) so Meta can attribute the lead.
     fbq('init', window.META_PIXEL_ID, { em: d.email.toLowerCase(), ph: d.phone.length === 10 ? '1' + d.phone : d.phone, fn: d.first_name.toLowerCase(), ln: d.last_name.toLowerCase(), zp: d.zip, st: 'tx', country: 'us' }); // every accepted ZIP is in Texas
-    const eventID = (crypto.randomUUID ? crypto.randomUUID() : 'lead-' + Date.now());
-    d.meta_event_id = eventID; // travels with the lead so a server-side (CAPI) event can dedupe against this one
     fbq('track', 'Lead', { content_name: 'Custom Closet Quote', content_category: d.space, location: d.location, currency: 'USD' }, { eventID });
   }catch{}
+  fetch('/api/meta-lead', { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body: JSON.stringify({
+    id: eventID, url: location.href, em: d.email, ph: d.phone, fn: d.first_name, ln: d.last_name, zp: d.zip, fbclid: d.fbclid || '', space: d.space,
+  }) }).catch(() => {});
 }
 
 /* ---- Analytics hook (GA4 + Meta custom events) ---- */
