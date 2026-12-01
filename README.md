@@ -5,7 +5,7 @@ Static, self-contained lead-gen landing pages, one folder per client and service
 | Client | Service | Path |
 |---|---|---|
 | Hampton Design | Custom closets (50% off installation + free design consult) | `hampton-design/closets/index.html` |
-| Sterling Closet Co | Custom closets (up to 50% off installation + free design consult), DFW Area | `sterling-closets/closets/index.html` |
+| Sterling Closet Co | Custom closets (up to 50% off installation + complimentary design consultation), DFW Area | `sterling-closets/closets/index.html` |
 
 ## Deploying to Cloudflare Pages
 
