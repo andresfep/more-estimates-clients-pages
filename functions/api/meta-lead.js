@@ -9,8 +9,11 @@
  *   META_PIXEL_ID    the pixel (dataset) id, a plain variable
  *   META_CAPI_TOKEN  its Conversions API token, a secret
  * The request must come from the page's own host, and carry an event id of the page's shape, an email and a phone.
+ * A request with `test` set to a Meta test event code (TEST and digits) goes to Meta's Test Events alone, so a
+ * live check of this function counts no conversion. The page never sends one.
  */
 const ID = /^lead\.[A-Za-z0-9-]{8,64}$/;
+const TEST = /^TEST\d{1,10}$/;
 const BOTS = /bot|crawl|spider|headless|preview|lighthouse/i;
 const GRAPH = 'https://graph.facebook.com/v24.0';
 
@@ -66,14 +69,16 @@ export async function onRequestPost({ request, env }) {
     custom_data: { content_name: 'Custom Closet Quote', content_category: String(b.space || '').slice(0, 60), currency: 'USD' },
   };
 
+  const test = TEST.test(b.test || '') ? b.test : undefined;
+
   try {
     const res = await fetch(`${GRAPH}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [event] }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [event], test_event_code: test }),
     });
     const out = await res.json().catch(() => ({}));
     const sent = res.ok && out.events_received === 1;
-    console.log('[meta-lead]', JSON.stringify({ id: b.id, status: res.status, events_received: out.events_received, fbtrace_id: out.fbtrace_id, error: out.error && out.error.message }));
-    return json({ ok: sent, sent, id: b.id, events_received: out.events_received || 0, fbtrace_id: out.fbtrace_id || '' }, sent ? 200 : 502);
+    console.log('[meta-lead]', JSON.stringify({ id: b.id, test: test || null, status: res.status, events_received: out.events_received, fbtrace_id: out.fbtrace_id, error: out.error && out.error.message }));
+    return json({ ok: sent, sent, id: b.id, test: test || null, events_received: out.events_received || 0, fbtrace_id: out.fbtrace_id || '' }, sent ? 200 : 502);
   } catch (err) {
     console.error('[meta-lead] no answer', b.id, String(err));
     return json({ ok: false, sent: false, id: b.id }, 502);
