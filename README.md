@@ -26,7 +26,8 @@ CLI alternative: `npx wrangler pages deploy` from the repo root.
 
 **Sterling Closet Co** has no Git connection: its Pages project `sterling-closets` takes direct uploads. Deploy from the repo root with
 `npx wrangler pages deploy sterling-closets --project-name sterling-closets --branch main`; another `--branch` gives a preview at
-`<branch>.sterling-closets.pages.dev`. Its domain is `sterlingclosets.moreestimatesco.site`. Its quiz adds a budget step (3 of 6)
+`<branch>.sterling-closets.pages.dev`. Set `CLOUDFLARE_ACCOUNT_ID=0318460eb588b5d4f366bb78681dc62f` for the deploy: the edit token reaches
+more than one Cloudflare account, and wrangler stops without it. Its domain is `sterlingclosets.moreestimatesco.site`. Its quiz adds a budget step (3 of 6)
 and checks Dallas and Fort Worth ZIP codes.
 
 ### What is where

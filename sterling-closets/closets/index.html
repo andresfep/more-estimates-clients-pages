@@ -6,7 +6,7 @@
 <title>Sterling Closet Co | Save Hundreds On Your Dream Custom Closet</title>
 <meta name="description" content="Limited-time closet event from Sterling Closet Co: up to 50% off installation plus a complimentary in-home design consultation. Answer 5 quick questions and book your free in-home estimate.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="page-version" content="2026-12-09.1">
+<meta name="page-version" content="2026-12-09.2">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -561,7 +561,7 @@ src="https://www.facebook.com/tr?id=911054096515670&ev=PageView&noscript=1"
     <div class="row">Proudly serving <span data-cfg="serviceArea">the DFW Area and surrounding cities</span></div>
     <div class="row"><a href="tel:+14693520356" data-cfg-href="phone" data-cfg="phoneDisplay">(469) 352-0356</a></div>
     <div class="row"><a href="/closets/privacy/">Privacy Policy</a> · <a href="/closets/terms/">Terms of Service</a></div>
-    <p class="legal">*Up to 50% off installation and complimentary in-home design consultation valid with the purchase of a qualifying Sterling Closet Co custom closet system. Offer valid for a limited time and cannot be combined with other offers. Offer not available in all areas. Reviews shown are representative. © <span id="year">2026</span> Sterling Closet Co. All rights reserved. <span style="opacity:.5">Build 2026-11-12.3</span></p>
+    <p class="legal">*Up to 50% off installation and complimentary in-home design consultation valid with the purchase of a qualifying Sterling Closet Co custom closet system. Offer valid for a limited time and cannot be combined with other offers. Offer not available in all areas. Reviews shown are representative. © <span id="year">2026</span> Sterling Closet Co. All rights reserved. <span id="build" style="opacity:.5"></span></p>
   </div>
 </footer>
 
@@ -631,6 +631,8 @@ const CONFIG = {
 document.querySelectorAll('[data-cfg]').forEach(el => { const k = el.dataset.cfg; if (CONFIG[k] != null) el.textContent = CONFIG[k]; });
 document.querySelectorAll('[data-cfg-href]').forEach(el => { el.href = 'tel:' + CONFIG[el.dataset.cfgHref]; });
 document.getElementById('year').textContent = new Date().getFullYear();
+// The footer's build label reads the page-version meta, so the two never differ.
+document.getElementById('build').textContent = 'Build ' + document.querySelector('meta[name="page-version"]').content;
 
 /* ---- UTM / click-id capture ---- */
 (() => {
