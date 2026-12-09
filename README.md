@@ -6,6 +6,7 @@ Static, self-contained lead-gen landing pages, one folder per client and service
 |---|---|---|
 | Hampton Design | Custom closets (50% off installation + free design consult) | `hampton-design/closets/index.html` |
 | Sterling Closet Co | Custom closets (up to 50% off installation + complimentary design consultation), DFW Area | `sterling-closets/closets/index.html` |
+| Sterling Closet Co | The same page for Las Vegas: its own ZIP list, wording and state, at `/closets/las-vegas/` | `sterling-closets/closets/las-vegas/index.html` |
 
 ## Deploying to Cloudflare Pages
 
@@ -28,7 +29,8 @@ CLI alternative: `npx wrangler pages deploy` from the repo root.
 `npx wrangler pages deploy sterling-closets --project-name sterling-closets --branch main`; another `--branch` gives a preview at
 `<branch>.sterling-closets.pages.dev`. Set `CLOUDFLARE_ACCOUNT_ID=0318460eb588b5d4f366bb78681dc62f` for the deploy: the edit token reaches
 more than one Cloudflare account, and wrangler stops without it. Its domain is `sterlingclosets.moreestimatesco.site`. Its quiz adds a budget step (3 of 6)
-and checks Dallas and Fort Worth ZIP codes.
+and checks Dallas and Fort Worth ZIP codes. Its Las Vegas page, `/closets/las-vegas/`, checks a list of 63 Las Vegas Valley ZIP codes
+and sends Nevada as the lead's state to Meta.
 
 ### What is where
 

@@ -43,7 +43,8 @@ export async function onRequestPost({ request, env }) {
     em: [await sha(String(b.em).trim().toLowerCase())],
     ph: [await sha(phone(b.ph))],
     country: [await sha('us')],
-    st: [await sha('tx')], // the page accepts Dallas and Fort Worth ZIP codes alone
+    // The page names the state its accepted ZIPs lie in (Las Vegas: nv); a page that names none is Dallas's, all Texas
+    st: [await sha(/^[a-z]{2}$/.test(String(b.st || '')) ? b.st : 'tx')],
     client_ip_address: request.headers.get('cf-connecting-ip') || undefined,
     client_user_agent: ua,
   };
