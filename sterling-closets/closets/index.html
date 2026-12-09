@@ -6,7 +6,7 @@
 <title>Sterling Closet Co | Save Hundreds On Your Dream Custom Closet</title>
 <meta name="description" content="Limited-time closet event from Sterling Closet Co: up to 50% off installation plus a complimentary in-home design consultation. Answer 5 quick questions and book your free in-home estimate.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="page-version" content="2026-12-01.2">
+<meta name="page-version" content="2026-12-09.1">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -662,12 +662,13 @@ function showStep(n){
 }
 
 /* Per-step validation: returns an error string or '' */
+let zipBlockSent = false; // the out-of-area ZIP counts once per page load
 const validators = {
   2: () => {
     const z = quiz.zip.value.trim();
     if (!/^\d{5}$/.test(z)) return 'Please enter a 5-digit ZIP code.';
     const inArea = CONFIG.zipRanges.some(([lo, hi]) => +z >= lo && +z <= hi) && !CONFIG.excludedZips.includes(z);
-    if (!inArea) track('zip_out_of_area', {});
+    if (!inArea && !zipBlockSent){ zipBlockSent = true; track('zip_out_of_area', {}); }
     return inArea ? '' : "Sorry, that ZIP code is outside the DFW Area we serve, so this offer isn't available there.";
   },
   4: () => digitsOf(quiz.phone.value).length >= 10 ? '' : 'Please enter a valid 10-digit mobile number.',
@@ -866,6 +867,7 @@ function track(name, params){
     if (window.fbq){
       if (name === 'quiz_step' && params && params.step === 2) fbq('trackCustom', 'QuizStart');
       if (name === 'calendar_open') fbq('trackCustom', 'CalendarOpened');
+      if (name === 'zip_out_of_area') fbq('trackCustom', 'ZipOutOfArea'); // no parameters: no ZIP leaves the browser
     }
   }catch{}
 }
