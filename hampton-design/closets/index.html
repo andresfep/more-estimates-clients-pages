@@ -6,7 +6,7 @@
 <title>Hampton Design | Save Hundreds On Your Dream Custom Closet</title>
 <meta name="description" content="Limited-time closet event from Hampton Design: 50% off installation plus a free in-home design consultation. Answer 5 quick questions and book your free in-home estimate.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="page-version" content="2026-12-09.1">
+<meta name="page-version" content="2026-12-09.2">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -776,7 +776,7 @@ window.addEventListener('message', e => {
 
 quiz.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!validate(5)) return;
+  if (!validate(TOTAL)) return; // the last step, the name; TOTAL keeps it right when a step is added
   const d = leadData();
   const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'Checking…';
   sendToGhl(d); // GoHighLevel contact + form submission, fire-and-forget

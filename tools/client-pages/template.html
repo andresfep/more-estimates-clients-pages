@@ -719,7 +719,7 @@ if (!CONFIG.calendarUrl){ document.getElementById('openCal').hidden = true; docu
 
 quiz.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!validate(5)) return;
+  if (!validate(TOTAL)) return; // the last step, the name; TOTAL keeps it right when a step is added
   const d = leadData();
   const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'Checking…';
   sendToGhl(d); // GoHighLevel contact + form submission, fire-and-forget
