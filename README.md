@@ -30,7 +30,8 @@ CLI alternative: `npx wrangler pages deploy` from the repo root.
 `<branch>.sterling-closets.pages.dev`. Set `CLOUDFLARE_ACCOUNT_ID=0318460eb588b5d4f366bb78681dc62f` for the deploy: the edit token reaches
 more than one Cloudflare account, and wrangler stops without it. Its domain is `sterlingclosets.moreestimatesco.site`. Its quiz adds a budget step (3 of 6)
 and checks Dallas and Fort Worth ZIP codes. Its Las Vegas page, `/closets/las-vegas/`, checks a list of 63 Las Vegas Valley ZIP codes
-and sends Nevada as the lead's state to Meta.
+and sends Nevada as the lead's state to Meta. It has its own thank-you, privacy and terms pages under `/closets/las-vegas/`, which
+name the Las Vegas Valley and Nevada law; the Dallas page keeps `/closets/thank-you/`, `/privacy/` and `/terms/`.
 
 ### What is where
 
